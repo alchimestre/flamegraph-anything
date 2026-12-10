@@ -1,6 +1,6 @@
 """Self-test: a correct hand-made run passes every case's checks, and a double-counted one fails.
 
-usage: selftest.py   (needs flamegraph.pl and bun on PATH; TOOLBOX=<repo root> for the session script)
+usage: selftest.py   (needs flamegraph.pl and bun on PATH; FLAMEGRAPH_ROOT=<repo root> for the session script)
 """
 import os
 import subprocess
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import fixtures
 
-TOOLBOX = Path(os.environ.get("TOOLBOX", Path(__file__).resolve().parents[2]))
+FLAMEGRAPH_ROOT = Path(os.environ.get("FLAMEGRAPH_ROOT", Path(__file__).resolve().parents[2]))
 
 
 def render(folded_lines, out, name, unit, title):
@@ -39,7 +39,7 @@ def solve(case, root, out, double_count=False):
     svg = render(stacks(leaves, double_count), out, "graph", unit, f"{subject}: {unit}")
     if spec.get("trace"):
         transcript = root / "sessions" / f"{fixtures.SESSION_STEM}.jsonl"
-        trace = subprocess.run(["bun", str(TOOLBOX / "src/session-flame.ts"), str(transcript), "trace"],
+        trace = subprocess.run(["bun", str(FLAMEGRAPH_ROOT / "src/session-flame.ts"), str(transcript), "trace"],
                                capture_output=True, text=True, check=True).stdout
         (out / "graph.trace.json").write_text(trace)
     top = sorted(leaves.values(), reverse=True)[:5]
