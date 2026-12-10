@@ -90,6 +90,7 @@ Hermes keeps every session in one database: add the session id as a third argume
 - Per-call cost is recorded only by pi and omp; elsewhere `microusd` exits with `records no microusd`.
 - Hermes and Antigravity record no per-call tokens; graph them by `ms`.
 - Antigravity needs [`agy-reader`](https://github.com/mjacobs/agy-reader) to export its SQLite conversation first.
+- Claude Code and omp parsing is checked against real sessions; Codex, pi, Hermes and Antigravity parsing follows their source and docs, checked only against built fixtures. Open an issue with a failing transcript.
 - `ms` sums parallel calls and subagents in full, so a session's total can exceed its wall clock.
 
 ## Tests
