@@ -1,0 +1,135 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" width="1200" height="290" viewBox="0 0 1200 290" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- Flame graph stack visualization. See https://github.com/brendangregg/FlameGraph for latest version, and http://www.brendangregg.com/flamegraphs.html for examples. -->
+<!-- NOTES:  -->
+<defs >
+	<linearGradient id="background" y1="0" y2="1" x1="0" x2="0" >
+		<stop stop-color="#eeeeee" offset="5%" />
+		<stop stop-color="#eeeeb0" offset="95%" />
+	</linearGradient>
+</defs>
+<style type="text/css">
+	.func_g:hover { stroke:black; stroke-width:0.5; cursor:pointer; }
+</style>
+<rect x="0.0" y="0" width="1200.0" height="290.0" fill="url(#background)"  />
+<text text-anchor="middle" x="600.00" y="32" font-size="21" font-family="Verdana" fill="rgb(0,0,0)"  >Billing refactor: ms</text>
+<text text-anchor="middle" x="600.00" y="64" font-size="16" font-family="Verdana" fill="rgb(160,160,160)"  >one session, two subagents</text>
+<text text-anchor="" x="10.00" y="269" font-size="16" font-family="Verdana" fill="rgb(0,0,0)" id="details" > </text>
+<g class="func_g">
+<title>Run edge tests (1,500 ms, 6.22%)</title><rect x="103.0" y="81" width="73.5" height="27.0" fill="rgb(234,172,32)" rx="2" ry="2" />
+<text text-anchor="" x="106.03" y="97.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >Run e..</text>
+</g>
+<g class="func_g">
+<title>Billing refactor (24,100 ms, 100.00%)</title><rect x="10.0" y="193" width="1180.0" height="27.0" fill="rgb(241,151,39)" rx="2" ry="2" />
+<text text-anchor="" x="13.00" y="209.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >Billing refactor</text>
+</g>
+<g class="func_g">
+<title>agent:Leaf (3,400 ms, 14.11%)</title><rect x="10.0" y="137" width="166.5" height="27.0" fill="rgb(238,137,36)" rx="2" ry="2" />
+<text text-anchor="" x="13.00" y="153.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >agent:Leaf</text>
+</g>
+<g class="func_g">
+<title>Compare old new totals (900 ms, 3.73%)</title><rect x="685.7" y="137" width="44.1" height="27.0" fill="rgb(235,165,33)" rx="2" ry="2" />
+<text text-anchor="" x="688.68" y="153.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >Co..</text>
+</g>
+<g class="func_g">
+<title>tool:read (400 ms, 1.66%)</title><rect x="362.5" y="137" width="19.6" height="27.0" fill="rgb(241,167,40)" rx="2" ry="2" />
+<text text-anchor="" x="365.53" y="153.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  ></text>
+</g>
+<g class="func_g">
+<title>generation (2,750 ms, 11.41%)</title><rect x="227.9" y="109" width="134.6" height="27.0" fill="rgb(247,189,46)" rx="2" ry="2" />
+<text text-anchor="" x="230.88" y="125.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >generation</text>
+</g>
+<g class="func_g">
+<title>generation (1,350 ms, 5.60%)</title><rect x="36.9" y="81" width="66.1" height="27.0" fill="rgb(247,189,46)" rx="2" ry="2" />
+<text text-anchor="" x="39.93" y="97.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >gener..</text>
+</g>
+<g class="func_g">
+<title>agent:Worker (10,500 ms, 43.57%)</title><rect x="10.0" y="165" width="514.1" height="27.0" fill="rgb(238,137,36)" rx="2" ry="2" />
+<text text-anchor="" x="13.00" y="181.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >agent:Worker</text>
+</g>
+<g class="func_g">
+<title>first token (1,050 ms, 4.36%)</title><rect x="176.5" y="109" width="51.4" height="27.0" fill="rgb(245,164,44)" rx="2" ry="2" />
+<text text-anchor="" x="179.47" y="125.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >fir..</text>
+</g>
+<g class="func_g">
+<title>first token (1,050 ms, 4.36%)</title><rect x="524.1" y="137" width="51.4" height="27.0" fill="rgb(245,164,44)" rx="2" ry="2" />
+<text text-anchor="" x="527.11" y="153.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >fir..</text>
+</g>
+<g class="func_g">
+<title>Read the diff (100 ms, 0.41%)</title><rect x="362.5" y="109" width="4.9" height="27.0" fill="rgb(241,200,40)" rx="2" ry="2" />
+<text text-anchor="" x="365.53" y="125.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  ></text>
+</g>
+<g class="func_g">
+<title>model:claude-haiku-5-5 (1,900 ms, 7.88%)</title><rect x="10.0" y="109" width="93.0" height="27.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text text-anchor="" x="13.00" y="125.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >model:c..</text>
+</g>
+<g class="func_g">
+<title>model:claude-sonnet-5-5 (3,300 ms, 13.69%)</title><rect x="524.1" y="165" width="161.6" height="27.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text text-anchor="" x="527.11" y="181.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >model:claude-so..</text>
+</g>
+<g class="func_g">
+<title>Read the tests (300 ms, 1.24%)</title><rect x="367.4" y="109" width="14.7" height="27.0" fill="rgb(234,200,32)" rx="2" ry="2" />
+<text text-anchor="" x="370.43" y="125.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  ></text>
+</g>
+<g class="func_g">
+<title>Delegate review (7,500 ms, 31.12%)</title><rect x="822.8" y="137" width="367.2" height="27.0" fill="rgb(230,155,28)" rx="2" ry="2" />
+<text text-anchor="" x="825.78" y="153.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >Delegate review</text>
+</g>
+<g class="func_g">
+<title>all (24,100 ms, 100%)</title><rect x="10.0" y="221" width="1180.0" height="27.0" fill="rgb(255,230,55)" rx="2" ry="2" />
+<text text-anchor="" x="13.00" y="237.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  ></text>
+</g>
+<g class="func_g">
+<title>tool:task (2,900 ms, 12.03%)</title><rect x="382.1" y="137" width="142.0" height="27.0" fill="rgb(236,167,34)" rx="2" ry="2" />
+<text text-anchor="" x="385.12" y="153.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >tool:task</text>
+</g>
+<g class="func_g">
+<title>first token (550 ms, 2.28%)</title><rect x="10.0" y="81" width="26.9" height="27.0" fill="rgb(245,164,44)" rx="2" ry="2" />
+<text text-anchor="" x="13.00" y="97.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  ></text>
+</g>
+<g class="func_g">
+<title>tool:grep (500 ms, 2.07%)</title><rect x="788.5" y="165" width="24.5" height="27.0" fill="rgb(245,167,44)" rx="2" ry="2" />
+<text text-anchor="" x="791.51" y="181.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  ></text>
+</g>
+<g class="func_g">
+<title>tool:bash (1,500 ms, 6.22%)</title><rect x="103.0" y="109" width="73.5" height="27.0" fill="rgb(241,167,40)" rx="2" ry="2" />
+<text text-anchor="" x="106.03" y="125.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >tool:..</text>
+</g>
+<g class="func_g">
+<title>Run billing tests (1,200 ms, 4.98%)</title><rect x="729.8" y="137" width="58.7" height="27.0" fill="rgb(234,172,32)" rx="2" ry="2" />
+<text text-anchor="" x="732.75" y="153.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >Run ..</text>
+</g>
+<g class="func_g">
+<title>generation (2,250 ms, 9.34%)</title><rect x="575.5" y="137" width="110.2" height="27.0" fill="rgb(247,189,46)" rx="2" ry="2" />
+<text text-anchor="" x="578.52" y="153.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >generation</text>
+</g>
+<g class="func_g">
+<title>tool:bash (2,100 ms, 8.71%)</title><rect x="685.7" y="165" width="102.8" height="27.0" fill="rgb(241,167,40)" rx="2" ry="2" />
+<text text-anchor="" x="688.68" y="181.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >tool:bash</text>
+</g>
+<g class="func_g">
+<title>Find callers (500 ms, 2.07%)</title><rect x="788.5" y="137" width="24.5" height="27.0" fill="rgb(238,193,36)" rx="2" ry="2" />
+<text text-anchor="" x="791.51" y="153.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  ></text>
+</g>
+<g class="func_g">
+<title>tool:task (7,500 ms, 31.12%)</title><rect x="822.8" y="165" width="367.2" height="27.0" fill="rgb(236,167,34)" rx="2" ry="2" />
+<text text-anchor="" x="825.78" y="181.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >tool:task</text>
+</g>
+<g class="func_g">
+<title>model:claude-haiku-5-5 (3,800 ms, 15.77%)</title><rect x="176.5" y="137" width="186.0" height="27.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text text-anchor="" x="179.47" y="153.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >model:claude-haik..</text>
+</g>
+<g class="func_g">
+<title>Check edge cases (2,900 ms, 12.03%)</title><rect x="382.1" y="109" width="142.0" height="27.0" fill="rgb(239,132,37)" rx="2" ry="2" />
+<text text-anchor="" x="385.12" y="125.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  >Check edge ca..</text>
+</g>
+<g class="func_g">
+<title>tool:read (200 ms, 0.83%)</title><rect x="813.0" y="165" width="9.8" height="27.0" fill="rgb(241,167,40)" rx="2" ry="2" />
+<text text-anchor="" x="815.99" y="181.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  ></text>
+</g>
+<g class="func_g">
+<title>Open invoice module (200 ms, 0.83%)</title><rect x="813.0" y="137" width="9.8" height="27.0" fill="rgb(237,131,35)" rx="2" ry="2" />
+<text text-anchor="" x="815.99" y="153.5" font-size="16" font-family="Verdana" fill="rgb(0,0,0)"  ></text>
+</g>
+</svg>

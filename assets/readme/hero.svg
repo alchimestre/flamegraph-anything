@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">flamegraph-anything</title>
+  <desc id="desc">Flame graphs of a running process, a coding-agent session, or any hierarchy with a number per leaf. A small flame graph rooted at "anything" branches into process, session and directory.</desc>
+  <rect width="1200" height="400" rx="20" fill="#16110d"/>
+  <g id="title-block" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="56" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" letter-spacing="2" fill="#a8988a">AGENT SKILL · FOLDED STACKS → SVG</text>
+    <text x="56" y="150" font-size="52" font-weight="700" fill="#fff4e6">flamegraph-<tspan fill="#f0922f">anything</tspan></text>
+    <text x="56" y="206" font-size="25" fill="#e8dccf">Flame graphs of a running process,</text>
+    <text x="56" y="240" font-size="25" fill="#e8dccf">an agent session, or any hierarchy</text>
+    <text x="56" y="274" font-size="25" fill="#e8dccf">with a number per leaf.</text>
+    <text x="56" y="345" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#f5ad3f">session;agent:Worker;tool:bash 1500</text>
+  </g>
+  <g id="flame" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#2a1408">
+    <rect x="616" y="316" width="528" height="40" rx="3" fill="#e05a2b"/>
+    <text x="624" y="343">anything</text>
+    <rect x="616" y="271" width="160" height="40" rx="3" fill="#f8c85a"/>
+    <text x="624" y="298">process</text>
+    <rect x="778" y="271" width="236" height="40" rx="3" fill="#f0922f"/>
+    <text x="786" y="298">session</text>
+    <rect x="1016" y="271" width="128" height="40" rx="3" fill="#e05a2b"/>
+    <text x="1024" y="298">directory</text>
+    <rect x="616" y="226" width="120" height="40" rx="3" fill="#f8c85a"/>
+    <text x="624" y="253">main</text>
+    <rect x="778" y="226" width="134" height="40" rx="3" fill="#f0922f"/>
+    <text x="786" y="253">model</text>
+    <rect x="914" y="226" width="88" height="40" rx="3" fill="#e05a2b"/>
+    <text x="922" y="253">bash</text>
+    <rect x="1016" y="226" width="84" height="40" rx="3" fill="#f5ad3f"/>
+    <text x="1024" y="253">src</text>
+    <rect x="1102" y="226" width="42" height="40" rx="3" fill="#ea7530"/>
+    <rect x="616" y="181" width="84" height="40" rx="3" fill="#e05a2b"/>
+    <text x="624" y="208">render</text>
+    <rect x="702" y="181" width="30" height="40" rx="3" fill="#f5ad3f"/>
+    <rect x="778" y="181" width="130" height="40" rx="3" fill="#ea7530"/>
+    <text x="786" y="208">generation</text>
+    <rect x="914" y="181" width="70" height="40" rx="3" fill="#f8c85a"/>
+    <text x="922" y="208">tests</text>
+    <rect x="1016" y="181" width="60" height="40" rx="3" fill="#f0922f"/>
+    <text x="1024" y="208">*.ts</text>
+    <rect x="616" y="136" width="64" height="40" rx="3" fill="#ea7530"/>
+    <text x="624" y="163">draw</text>
+    <rect x="778" y="136" width="70" height="40" rx="3" fill="#f8c85a"/>
+    <rect x="914" y="136" width="36" height="40" rx="3" fill="#f0922f"/>
+  </g>
+</svg>

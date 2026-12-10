@@ -39,7 +39,7 @@ def solve(case, root, out, double_count=False):
     svg = render(stacks(leaves, double_count), out, "graph", unit, f"{subject}: {unit}")
     if spec.get("trace"):
         transcript = root / "sessions" / f"{fixtures.SESSION_STEM}.jsonl"
-        trace = subprocess.run(["bun", str(FLAMEGRAPH_ROOT / "src/session-flame.ts"), str(transcript), "trace"],
+        trace = subprocess.run(["bun", str(FLAMEGRAPH_ROOT / "skills/flame-graph/scripts/session-flame.ts"), str(transcript), "trace"],
                                capture_output=True, text=True, check=True).stdout
         (out / "graph.trace.json").write_text(trace)
     top = sorted(leaves.values(), reverse=True)[:5]

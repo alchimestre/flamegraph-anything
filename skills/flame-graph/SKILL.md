@@ -1,6 +1,6 @@
 ---
 name: flame-graph
-description: "Use when asked for a flame graph (SVG) of a running process, a harness session or one agent in it, or any hierarchy with a number per leaf (file sizes, test times, churn). For a session it can also write a timeline of its model and tool calls."
+description: "Use when asked for a flame graph (SVG) of a running process, a coding-agent session (Claude Code, Codex, pi, omp, Hermes, Antigravity) or one agent in it, or any hierarchy with a number per leaf (file sizes, test times, churn). For a session it can also write a timeline of its model and tool calls."
 ---
 
 You turn a subject into folded stacks and render them with `flamegraph.pl`. You measure and draw; you do not fix what the graph shows.
@@ -26,23 +26,32 @@ Every subject becomes lines of `root;child;leaf <count>`.
 |---|---|
 | Native process | `sample <pid> <seconds> -file <absolute path>.sample.txt`, then `stackcollapse-sample.awk <file> > <name>.folded` |
 | Python process | `py-spy record --format raw --duration <seconds> --pid <pid> --output <name>.folded` |
-| Session or agent | `bun "$repo/src/session-flame.ts" <transcript.jsonl> <ms\|tokens\|microusd> > <name>.folded` |
+| Agent session | `bun "<skill dir>/scripts/session-flame.ts" <transcript> <ms\|tokens\|microusd> [session id] > <name>.folded` |
 | Anything else | Build the lines from the hierarchy and one number per leaf |
 
 - `sample` writes nothing when `-file` is a relative path.
 - `sample` shows a Python process as interpreter frames. `py-spy` shows Python functions and needs root on macOS.
-- `$repo` is the checkout this skill lives in: `repo=$(dirname "$(dirname "$(dirname "$(realpath skill://flame-graph/SKILL.md)")")")`.
+- `<skill dir>` is the directory holding this `SKILL.md`; the script sits beside it in `scripts/`.
 - File sizes, as the model for "anything else": `find <dir> -type f -exec stat -f '%z %N' {} + | awk '{size=$1; sub(/^[0-9]+ /, ""); gsub(/;/, ","); gsub("/", ";"); print $0, size}'`. On Linux the `stat` format is `-c '%s %n'`.
 
 # Sessions and agents
 
-- A session transcript is `~/.omp/agent/sessions/<project>/<start>_<id>.jsonl`. Its subagents are `<start>_<id>/<Name>.jsonl`, and theirs `<start>_<id>/<Name>/<Name>.<Child>.jsonl`.
+| Harness | Transcript to pass | Subagents found |
+|---|---|---|
+| Claude Code | `~/.claude/projects/<project>/<session id>.jsonl` | `<session id>/subagents/agent-*.jsonl` |
+| Codex | `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl` | rollouts naming it as `parent_thread_id` |
+| pi | `~/.pi/agent/sessions/<project>/<start>_<id>.jsonl` | none recorded |
+| omp | `~/.omp/agent/sessions/<project>/<start>_<id>.jsonl` | `<start>_<id>/<Name>.jsonl`, nested |
+| Hermes | `~/.hermes/state.db`, plus the session id as third argument | sessions whose `parent_session_id` is it |
+| Antigravity | `agy-reader export-offline --format=json <conversation>.db > <name>.trajectory.json`, then that file | none |
+
+- The format is detected from the file. Hermes without a session id: the script lists recent sessions and exits.
 - The script folds the transcript it is given and every subagent below it. For one agent, pass that agent's file.
-- `ms` frames: session title, `agent:<Name>` per subagent level, then `model:<id>` split into `first token` and `generation`, or `tool:<name>` and the call's intent.
-- `tokens` and `microusd` frames end in `model:<id>` and `input`, `output`, `cacheRead` or `cacheWrite`. Tool calls carry neither.
+- `ms` frames: session title or id, `agent:<name>` per subagent level, then `model:<id>` (split into `first token` and `generation` where recorded), or `tool:<name>` and the call's description.
+- `tokens` and `microusd` frames end in `model:<id>` and `input`, `output`, `cacheRead` or `cacheWrite`. Tool calls carry neither. Only pi and omp record per-call cost; elsewhere `microusd` exits with `records no microusd`: report that. Hermes and Antigravity record no per-call tokens either.
 - `ms` adds up each agent's model and tool time. Parallel tool calls and subagents each count in full, so the total can exceed the wall clock. A parent waiting on a subagent counts as its own `tool:` time beside the subagent's work. Time waiting for the user is not counted.
-- Model time is recorded. Tool time is recorded only where the transcript has a run time (`bash`); every other tool is estimated from the end of the model call that issued it to the tool's result, which includes time queued behind other calls of the batch. Name the estimated tools in the report.
-- Timeline, only when the request asks what happened when: `bun "$repo/src/session-flame.ts" <transcript.jsonl> trace > <name>.trace.json`. It is trace-event JSON for `ui.perfetto.dev` or `speedscope.app`: one process per agent, overlapping calls on separate rows. Each event's `interval` argument is `measured` or `dispatch to result`.
+- Recorded intervals: model calls in pi and omp; tool run times in omp (`bash`), pi, and Codex shell commands. Every other interval is estimated: a model call from its request to its response, a tool call from the response that issued it to its result, which includes time queued behind other calls. Name the estimated parts in the report.
+- Timeline, only when the request asks what happened when: `bun "<skill dir>/scripts/session-flame.ts" <transcript> trace [session id] > <name>.trace.json`. It is trace-event JSON for `ui.perfetto.dev` or `speedscope.app`: one process per agent, overlapping calls on separate rows. Each event's `interval` argument is `measured` or `dispatch to result`.
 
 # Render
 
